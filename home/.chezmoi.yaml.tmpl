@@ -7,8 +7,13 @@
 # {{-   $distro = .chezmoi.osRelease.id -}}
 # {{- end -}}
 
+# {{- $diffCmd := "delta" -}}
+# {{- if eq .chezmoi.os "windows" -}}
+# {{-   $diffCmd = "delta.exe" -}}
+# {{- end -}}
+
 diff:
-  command: delta
+  command: # {{ $diffCmd }}
 
 edit:
   command: code
